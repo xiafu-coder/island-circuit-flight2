@@ -91,12 +91,12 @@ function placePlane(world, shot) {
   const nz = dz / len;
 
   // Spawn behind the target so the ring stays ahead in frame for short runs.
-  let back = 190;
+  let back = 155;
   let throttle = 0.5;
   if (shot === 'slalom') { back = 165; throttle = 0.5; }
   if (shot === 'approach') { back = 240; throttle = 0.3; }
   if (shot === 'recon') { back = 250; throttle = 0.5; }
-  if (shot === 'chase') { back = 190; throttle = 0.5; }
+  if (shot === 'chase') { back = 155; throttle = 0.5; }
 
   const px = t.x - nx * back;
   const pz = t.z - nz * back;
@@ -105,9 +105,9 @@ function placePlane(world, shot) {
   // Lock altitude to the current target for level short-run shots.
   let py;
   if (shot === 'chase') py = t.y + 4;
-  else if (shot === 'slalom') py = t.y + 6;
+  else if (shot === 'slalom') py = t.y + 12;
   else if (shot === 'recon') py = t.y + 14;
-  else if (shot === 'approach') py = ground + 55;
+  else if (shot === 'approach') py = ground + 42;
   else py = t.y + 6;
 
   const pyMin = ground + 34;
